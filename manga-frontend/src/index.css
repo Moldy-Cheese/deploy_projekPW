@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.halaman {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.atas {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.header p {
+  margin: 6px 0 0;
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+
+.kontrol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(480px, 100%);
+}
+
+.search {
+  display: flex;
+  background: #d9d9d9;
+}
+
+.search input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  padding: 10px 12px;
+  font-size: 1rem;
+  color: #000;
+  outline-offset: -2px;
+}
+
+.search button {
+  border: 0;
+  background: transparent;
+  padding: 0 14px;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.aksi {
+  display: flex;
+  gap: 12px;
+}
+
+.aksi button,
+.tombol-solo {
+  flex: 1;
+  padding: 10px;
+  border: 0;
+  background: #fff;
+  color: #000;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.aksi button:hover,
+.tombol-solo:hover {
+  background: #ddd;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #1853f5;
+}
+
+.tabel-wrap {
+  margin-top: 12px;
+  background: #fff;
+  color: #000;
+  height: 460px;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 1.1rem;
+  border: 1px solid #e3e3e3;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+td {
+  padding: 10px 12px;
+  vertical-align: top;
+  border-top: 1px solid #e3e3e3;
+}
+
+tbody tr {
+  cursor: pointer;
+}
+
+tbody tr:hover {
+  background: #f2f2f2;
+}
+
+tbody tr.terpilih {
+  background: #5eb6ff;
+}
+
+.cover {
+  width: 64px;
+  height: 90px;
+  object-fit: cover;
+  display: block;
+}
+
+.cover.kosong {
+  background: #ddd;
+  color: #666;
+  font-size: .7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.kosong-teks {
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  padding: 80px 12px;
+  margin: 0;
+}
+
+.halaman:has(.form) {
+  max-width: 620px;
+}
+
+.halaman:has(.form) .header {
+  text-align: center;
+}
+
+.form {
+  margin: 24px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 560px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form input,
+.form textarea {
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 0;
+  background: #fff;
+  color: #000;
+  font-family: inherit;
+}
+
+
+/* ===== Integrasi MangaDex ===== */
+.mdx-cari { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid #444; }
+.mdx-baris { display: flex; gap: 8px; }
+.mdx-baris input { flex: 1; min-width: 0; }
+.mdx-cari button, .chapter-kontrol button, .chapter-kontrol select {
+  border: 0; background: #fff; color: #000; padding: 8px 14px; cursor: pointer; font-size: .95rem;
+}
+.mdx-cari button:hover, .chapter-kontrol button:hover { background: #ddd; }
+.mdx-cari button:disabled, .tombol-solo:disabled { opacity: .6; cursor: wait; }
+.mdx-hasil { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow: auto; }
+.mdx-hasil li { display: flex; gap: 10px; align-items: center; background: #111; padding: 6px; }
+.mdx-hasil img { width: 40px; height: 56px; object-fit: cover; flex: none; background: #222; }
+.mdx-hasil div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mdx-hasil small { color: #aaa; }
+.mdx-galat { color: #ff8a8a; margin: 0; }
+.mdx-terhubung { margin: 0; color: #7fd88f; display: flex; align-items: center; gap: 10px; }
+
+.detail { display: flex; gap: 24px; margin-top: 24px; }
+.detail-cover { width: 220px; max-width: 40%; align-self: flex-start; object-fit: cover; background: #222; }
+.detail-cover.kosong { height: 310px; display: flex; align-items: center; justify-content: center; color: #888; }
+.detail-info { flex: 1; min-width: 0; }
+.detail-meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 16px; }
+.detail-meta dt { color: #aaa; }
+.detail-meta dd { margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.tag { background: #222; border: 1px solid #444; padding: 2px 10px; font-size: .85rem; border-radius: 999px; }
+.detail-desc { white-space: pre-line; line-height: 1.55; margin: 0; }
+
+.chapter-bagian { margin-top: 32px; }
+.chapter-kontrol { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.chapter-kontrol h2 { margin: 0 auto 0 0; font-size: 1.4rem; }
+.chapter-daftar { list-style: none; margin: 0; padding: 0; background: #fff; color: #000; max-height: 460px; overflow: auto; }
+.chapter-daftar li + li { border-top: 1px solid #e3e3e3; }
+.chapter-daftar a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; color: inherit; text-decoration: none; }
+.chapter-daftar a:hover { background: #f2f2f2; }
+.chapter-judul { font-weight: 600; }
+.chapter-sub { color: #555; font-size: .85rem; text-align: right; flex: none; }
+.catatan { color: #bbb; margin: 12px 0 0; }
+.detail-aksi { margin-top: 24px; max-width: 360px; }
+
+@media (max-width: 640px) {
+  .detail { flex-direction: column; }
+  .detail-cover { width: 60%; max-width: 240px; }
+  .chapter-daftar a { flex-direction: column; gap: 2px; }
+  .chapter-sub { text-align: left; }
+}
