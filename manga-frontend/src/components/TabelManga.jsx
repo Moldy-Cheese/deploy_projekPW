@@ -1,6 +1,6 @@
 import BarisManga from "./BarisManga";
 
-function TabelManga({ daftar, idTerpilih, onPilih, totalData }) {
+function TabelManga({ daftar, idTerpilih, onPilih, totalData, adaLagi, onMuatLagi }) {
   return (
     <div className="tabel-wrap">
       <table>
@@ -30,6 +30,12 @@ function TabelManga({ daftar, idTerpilih, onPilih, totalData }) {
         <p className="kosong-teks">
           {totalData === 0 ? "Belum ada data manga" : "Manga dengan judul tersebut tidak ditemukan"}
         </p>
+      )}
+
+      {adaLagi && (
+        <button className="tombol-solo" style={{ width: "100%" }} onClick={onMuatLagi}>
+          Muat lebih banyak
+        </button>
       )}
     </div>
   );

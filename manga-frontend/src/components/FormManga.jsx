@@ -1,10 +1,21 @@
 import { useState } from "react";
 import { cariMangadex } from "../api/mangadexApi";
+import { ringkas, validasiManga } from "../utils/manga";
 
-// Ambil teks sebelum pemisah "---" (biasanya setelahnya berisi daftar link) dan batasi panjangnya
-function ringkas(teks = "") {
-  const bersih = teks.split(/\n\s*---/)[0].trim();
-  return bersih.length > 600 ? `${bersih.slice(0, 600).trim()}…` : bersih;
+// Pratinjau gambar; disembunyikan kalau URL tidak bisa dimuat (key={url} mereset status)
+function Pratinjau({ url }) {
+  const [gagal, setGagal] = useState(false);
+  if (!url || !/^https?:\/\//i.test(url.trim())) return null;
+  if (gagal) return <small className="mdx-galat">Gambar tidak bisa dimuat dari URL ini</small>;
+  return (
+    <img
+      src={url.trim()}
+      alt="Pratinjau"
+      referrerPolicy="no-referrer"
+      onError={() => setGagal(true)}
+      style={{ width: 96, height: 135, objectFit: "cover", marginTop: 6, display: "block" }}
+    />
+  );
 }
 
 function FormManga({ nilaiAwal, labelTombol, onSimpan, onBatal }) {
@@ -44,7 +55,8 @@ function FormManga({ nilaiAwal, labelTombol, onSimpan, onBatal }) {
         .map((t) => t.name)
         .join(", ")
     );
-    setImage(m.cover);
+    // gambar yang sudah diisi user tidak ditimpa; MangaDex hanya mengisi kalau masih kosong
+    setImage((lama) => (lama.trim() ? lama : m.cover));
     setDescription(ringkas(m.description));
     setMangadexId(m.id);
     setHasil([]);
@@ -53,8 +65,9 @@ function FormManga({ nilaiAwal, labelTombol, onSimpan, onBatal }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!judul.trim()) {
-      alert("Judul tidak boleh kosong");
+    const cek = validasiManga({ judul, image });
+    if (!cek.valid) {
+      alert(cek.pesan);
       return;
     }
     onSimpan({ judul: judul.trim(), genre, image, description, mangadexId: mangadexId || null });
@@ -87,7 +100,7 @@ function FormManga({ nilaiAwal, labelTombol, onSimpan, onBatal }) {
           <ul className="mdx-hasil">
             {hasil.map((m) => (
               <li key={m.id}>
-                {m.cover ? <img src={m.cover} alt="" /> : <img alt="" />}
+                {m.cover ? <img src={m.cover} alt="" loading="lazy" decoding="async" /> : <img alt="" />}
                 <div>
                   <strong>{m.judul}</strong>
                   <small>
@@ -120,8 +133,9 @@ function FormManga({ nilaiAwal, labelTombol, onSimpan, onBatal }) {
         <input value={genre} onChange={(e) => setGenre(e.target.value)} />
       </label>
       <label>
-        URL gambar
+        URL gambar (bebas, tidak harus dari MangaDex)
         <input value={image} onChange={(e) => setImage(e.target.value)} placeholder="https://..." />
+        <Pratinjau key={image} url={image} />
       </label>
       <label>
         Description

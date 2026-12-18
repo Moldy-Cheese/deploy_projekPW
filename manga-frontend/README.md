@@ -30,3 +30,9 @@ src/
 
 ## Screenshot
 Simpan di `docs/screenshots/`: tampilan **desktop** dan **mobile** (DevTools → toggle device toolbar) untuk halaman daftar, tambah, dan update.
+
+## Testing & Performa (Tugas 12)
+```bash
+npm test      # Vitest: 15 test untuk fungsi di src/utils/manga.js
+```
+Detail kontrak fungsi, hasil audit Lighthouse sebelum/sesudah, dan daftar optimisasi ada di [`docs/TUGAS-12-testing-performa.md`](docs/TUGAS-12-testing-performa.md).

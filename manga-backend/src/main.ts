@@ -6,7 +6,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   // Izinkan frontend React (Vite) memanggil API ini
-  app.enableCors({ origin: ['http://localhost:5173'] });
+  app.enableCors({ origin: ['http://localhost:5173', 'http://localhost:4173'] });
 
   // Validasi otomatis body request berdasarkan DTO
   app.useGlobalPipes(new ValidationPipe({ whitelist: true }));

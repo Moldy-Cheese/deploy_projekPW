@@ -233,6 +233,10 @@ tbody tr.terpilih {
 .catatan { color: #bbb; margin: 12px 0 0; }
 .detail-aksi { margin-top: 24px; max-width: 360px; }
 
+@media (max-width: 860px) {
+  .kontrol { width: 100%; }
+}
+
 @media (max-width: 640px) {
   .detail { flex-direction: column; }
   .detail-cover { width: 60%; max-width: 240px; }

@@ -1,7 +1,7 @@
 function SearchBar({ nilai, onUbah, onCari }) {
   const handleSubmit = (e) => {
     e.preventDefault();
-    onCari();
+    onCari?.();
   };
 
   return (

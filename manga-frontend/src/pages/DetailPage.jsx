@@ -11,6 +11,23 @@ const namaBahasa = (kode) => {
   }
 };
 
+// Gambar bebas dari user (manga.image) diprioritaskan; MangaDex hanya cadangan.
+// Coba sumber gambar satu per satu; kalau gagal dimuat, pindah ke sumber berikutnya
+function Cover({ sumber, alt }) {
+  const [gagal, setGagal] = useState([]);
+  const url = sumber.find((u) => u && !gagal.includes(u));
+  if (!url) return <div className="detail-cover kosong">Tanpa gambar</div>;
+  return (
+    <img
+      className="detail-cover"
+      src={url}
+      alt={alt}
+      referrerPolicy="no-referrer"
+      onError={() => setGagal((g) => [...g, url])}
+    />
+  );
+}
+
 const labelStatus = { ongoing: "Berjalan", completed: "Tamat", hiatus: "Hiatus", cancelled: "Dibatalkan" };
 
 function DetailPage({ daftarManga }) {
@@ -83,7 +100,6 @@ function DetailPage({ daftarManga }) {
     );
   }
 
-  const gambar = detail?.coverLarge || manga.image;
   const deskripsi = detail?.description || manga.description;
   const chapterGalat = ch.kunci === kunci ? ch.galat : "";
 
@@ -92,11 +108,7 @@ function DetailPage({ daftarManga }) {
       <Header judul={manga.judul} subjudul="Detail Manga" />
 
       <div className="detail">
-        {gambar ? (
-          <img className="detail-cover" src={gambar} alt={manga.judul} />
-        ) : (
-          <div className="detail-cover kosong">Tanpa gambar</div>
-        )}
+        <Cover sumber={[manga.image, detail?.coverLarge, detail?.cover]} alt={manga.judul} />
 
         <div className="detail-info">
           <dl className="detail-meta">
