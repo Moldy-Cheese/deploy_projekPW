@@ -25,7 +25,9 @@ function BarisManga({ nomor, manga, terpilih, onPilih }) {
       </td>
       <td>{manga.judul}</td>
       <td>{manga.genre}</td>
-      <td>{manga.description}</td>
+      <td>
+        <div className="deskripsi">{manga.description}</div>
+      </td>
     </tr>
   );
 }

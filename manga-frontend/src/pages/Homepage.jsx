@@ -1,15 +1,16 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation } from "wouter";
 import Header from "../components/Header";
 import SearchBar from "../components/SearchBar";
 import TabelManga from "../components/TabelManga";
 import { useDebounce } from "../hooks/useDebounce";
+import { useBertahap } from "../hooks/useBertahap";
 import { filterManga, ambilHalaman } from "../utils/manga";
 
-const UKURAN_HALAMAN = 20;
+const UKURAN_HALAMAN = 10;
 
-function HomePage({ daftarManga, onHapus }) {
-  const navigate = useNavigate();
+function HomePage({ daftarManga, memuat, onHapus }) {
+  const [, navigate] = useLocation();
   const [input, setInput] = useState("");
   const [halaman, setHalaman] = useState(1);
   const [idTerpilih, setIdTerpilih] = useState(null);
@@ -21,7 +22,10 @@ function HomePage({ daftarManga, onHapus }) {
   const hasil = useMemo(() => filterManga(daftarManga, kataKunci), [daftarManga, kataKunci]);
 
   // Pagination "muat lebih banyak": hanya render sebagian baris sekaligus
-  const tampil = useMemo(() => ambilHalaman(hasil, halaman, UKURAN_HALAMAN), [hasil, halaman]);
+  const halamanIni = useMemo(() => ambilHalaman(hasil, halaman, UKURAN_HALAMAN), [hasil, halaman]);
+
+  // Baris dirender bertahap (5 per task) agar tidak ada long task saat data tiba
+  const tampil = useBertahap(halamanIni, hasil);
 
   const handleUpdate = () => {
     if (idTerpilih === null) {
@@ -77,7 +81,8 @@ function HomePage({ daftarManga, onHapus }) {
         idTerpilih={idTerpilih}
         onPilih={setIdTerpilih}
         totalData={daftarManga.length}
-        adaLagi={tampil.length < hasil.length}
+        memuat={memuat}
+        adaLagi={halamanIni.length < hasil.length}
         onMuatLagi={() => setHalaman((h) => h + 1)}
       />
     </div>

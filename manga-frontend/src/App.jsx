@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { Route, Switch } from "wouter";
 import HomePage from "./pages/Homepage";
-import TambahPage from "./pages/Tambahpage";
-import UpdatePage from "./pages/UpdatePage";
-import DetailPage from "./pages/DetailPage";
 import { getAllManga, createManga, updateMangaApi, deleteMangaApi } from "./api/mangaApi";
+
+// Halaman selain beranda dimuat saat dibutuhkan (code splitting) -> bundle awal lebih kecil
+const TambahPage = lazy(() => import("./pages/Tambahpage"));
+const UpdatePage = lazy(() => import("./pages/UpdatePage"));
+const DetailPage = lazy(() => import("./pages/DetailPage"));
 
 function App() {
   const [daftarManga, setDaftarManga] = useState([]);
@@ -44,15 +46,23 @@ function App() {
     }
   };
 
-  if (memuat) return <p style={{ padding: 24 }}>Memuat data...</p>;
-
   return (
-    <Routes>
-      <Route path="/" element={<HomePage daftarManga={daftarManga} onHapus={hapusManga} />} />
-      <Route path="/tambah" element={<TambahPage onTambah={tambahManga} />} />
-      <Route path="/update/:id" element={<UpdatePage daftarManga={daftarManga} onUpdate={updateManga} />} />
-      <Route path="/detail/:id" element={<DetailPage daftarManga={daftarManga} />} />
-    </Routes>
+    <Suspense fallback={<p style={{ padding: 24 }}>Memuat...</p>}>
+      <Switch>
+        <Route path="/">
+          <HomePage daftarManga={daftarManga} memuat={memuat} onHapus={hapusManga} />
+        </Route>
+        <Route path="/tambah">
+          <TambahPage onTambah={tambahManga} />
+        </Route>
+        <Route path="/update/:id">
+          <UpdatePage daftarManga={daftarManga} memuat={memuat} onUpdate={updateManga} />
+        </Route>
+        <Route path="/detail/:id">
+          <DetailPage daftarManga={daftarManga} memuat={memuat} />
+        </Route>
+      </Switch>
+    </Suspense>
   );
 }
 

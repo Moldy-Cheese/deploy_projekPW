@@ -96,12 +96,47 @@ textarea:focus-visible {
   margin-top: 12px;
   background: #fff;
   color: #000;
-  height: 460px;
+  max-height: 460px;
   overflow: auto;
+  /* geser kiri-kanan nyaman di layar sentuh */
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
 }
+
+.tabel-wrap::-webkit-scrollbar { width: 12px; height: 12px; }
+.tabel-wrap::-webkit-scrollbar-track { background: #e8e8e8; }
+.tabel-wrap::-webkit-scrollbar-thumb { background: #777; border-radius: 6px; border: 2px solid #e8e8e8; }
+
+.petunjuk-geser {
+  display: none;
+  margin: 12px 0 0;
+  font-size: .85rem;
+  color: #bbb;
+}
+
+/* kolom tetap lebar -> tabel tidak menciut di HP, cukup digeser; layout fixed lebih murah dihitung */
+.k-no { width: 56px; }
+.k-img { width: 96px; }
+.k-judul { width: 170px; }
+.k-genre { width: 150px; }
+
+.deskripsi {
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.muat-lagi, .kosong-teks { position: sticky; left: 0; }
+.muat-lagi { width: 100%; }
 
 table {
   width: 100%;
+  min-width: 800px;
+  table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
 }
@@ -160,11 +195,11 @@ tbody tr.terpilih {
   margin: 0;
 }
 
-.halaman:has(.form) {
+.halaman-form {
   max-width: 620px;
 }
 
-.halaman:has(.form) .header {
+.halaman-form .header {
   text-align: center;
 }
 
@@ -235,6 +270,7 @@ tbody tr.terpilih {
 
 @media (max-width: 860px) {
   .kontrol { width: 100%; }
+  .petunjuk-geser { display: block; }
 }
 
 @media (max-width: 640px) {

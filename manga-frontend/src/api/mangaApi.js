@@ -2,7 +2,8 @@ const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 
 async function request(path, options) {
   const res = await fetch(`${BASE}${path}`, {
-    headers: { "Content-Type": "application/json" },
+    // Content-Type hanya dikirim bila ada body; GET tanpa header kustom = tanpa preflight CORS
+    headers: options?.body ? { "Content-Type": "application/json" } : {},
     ...options,
   });
   if (!res.ok) {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useParams } from "wouter";
 import Header from "../components/Header";
 import { getChapterMangadex, getDetailMangadex } from "../api/mangadexApi";
 
@@ -30,8 +30,8 @@ function Cover({ sumber, alt }) {
 
 const labelStatus = { ongoing: "Berjalan", completed: "Tamat", hiatus: "Hiatus", cancelled: "Dibatalkan" };
 
-function DetailPage({ daftarManga }) {
-  const navigate = useNavigate();
+function DetailPage({ daftarManga, memuat }) {
+  const [, navigate] = useLocation();
   const { id } = useParams();
   const manga = daftarManga.find((m) => m.id === Number(id));
   const mdxId = manga?.mangadexId ?? "";
@@ -94,7 +94,7 @@ function DetailPage({ daftarManga }) {
   if (!manga) {
     return (
       <div className="halaman">
-        <Header judul="Detail Manga" subjudul="Data tidak ditemukan" />
+        <Header judul="Detail Manga" subjudul={memuat ? "Memuat data..." : "Data tidak ditemukan"} />
         <button className="tombol-solo" onClick={() => navigate("/")}>Kembali</button>
       </div>
     );

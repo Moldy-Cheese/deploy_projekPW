@@ -1,16 +1,16 @@
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useParams } from "wouter";
 import Header from "../components/Header";
 import FormManga from "../components/FormManga";
 
-function UpdatePage({ daftarManga, onUpdate }) {
-  const navigate = useNavigate();
+function UpdatePage({ daftarManga, memuat, onUpdate }) {
+  const [, navigate] = useLocation();
   const { id } = useParams();
   const manga = daftarManga.find((m) => m.id === Number(id));
 
   if (!manga) {
     return (
       <div className="halaman">
-        <Header judul="Update Manga" subjudul="Data tidak ditemukan" />
+        <Header judul="Update Manga" subjudul={memuat ? "Memuat data..." : "Data tidak ditemukan"} />
         <button className="tombol-solo" onClick={() => navigate("/")}>Kembali</button>
       </div>
     );

@@ -1,9 +1,9 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation } from "wouter";
 import Header from "../components/Header";
 import FormManga from "../components/FormManga";
 
 function TambahPage({ onTambah }) {
-  const navigate = useNavigate();
+  const [, navigate] = useLocation();
 
   return (
     <div className="halaman halaman-form">

@@ -1,9 +1,18 @@
 import BarisManga from "./BarisManga";
 
-function TabelManga({ daftar, idTerpilih, onPilih, totalData, adaLagi, onMuatLagi }) {
+function TabelManga({ daftar, idTerpilih, onPilih, totalData, memuat, adaLagi, onMuatLagi }) {
   return (
-    <div className="tabel-wrap">
+    <>
+    <p className="petunjuk-geser">Geser tabel ke kiri/kanan untuk melihat kolom lain →</p>
+    <div className="tabel-wrap" tabIndex={0} role="region" aria-label="Tabel manga, bisa digeser">
       <table>
+        <colgroup>
+          <col className="k-no" />
+          <col className="k-img" />
+          <col className="k-judul" />
+          <col className="k-genre" />
+          <col />
+        </colgroup>
         <thead>
           <tr>
             <th>No</th>
@@ -28,16 +37,17 @@ function TabelManga({ daftar, idTerpilih, onPilih, totalData, adaLagi, onMuatLag
 
       {daftar.length === 0 && (
         <p className="kosong-teks">
-          {totalData === 0 ? "Belum ada data manga" : "Manga dengan judul tersebut tidak ditemukan"}
+          {memuat ? "Memuat data..." : totalData === 0 ? "Belum ada data manga" : "Manga dengan judul tersebut tidak ditemukan"}
         </p>
       )}
 
       {adaLagi && (
-        <button className="tombol-solo" style={{ width: "100%" }} onClick={onMuatLagi}>
+        <button className="tombol-solo muat-lagi" onClick={onMuatLagi}>
           Muat lebih banyak
         </button>
       )}
     </div>
+    </>
   );
 }
 
