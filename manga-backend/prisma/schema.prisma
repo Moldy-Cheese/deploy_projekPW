@@ -20,3 +20,13 @@ model Manga {
 
   @@map("manga")
 }
+
+// Akun pengguna untuk login (Tugas 13). Password disimpan sebagai hash bcrypt.
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+
+  @@map("user")
+}

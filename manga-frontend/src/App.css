@@ -182,3 +182,7 @@
     border-right-color: var(--border);
   }
 }
+
+/* Tugas 13: panel draf AI di form */
+.ai-draf { margin-top: 12px; }
+.ai-draf textarea { width: 100%; box-sizing: border-box; }

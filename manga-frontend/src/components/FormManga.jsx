@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { cariMangadex } from "../api/mangadexApi";
 import { ringkas, validasiManga } from "../utils/manga";
+import AiDraft from "./AiDraft";
 
 // Pratinjau gambar; disembunyikan kalau URL tidak bisa dimuat (key={url} mereset status)
 function Pratinjau({ url }) {
@@ -63,6 +64,13 @@ function FormManga({ nilaiAwal, labelTombol, onSimpan, onBatal }) {
     setGalat("");
   };
 
+  // Hasil AI hanya mengisi field sebagai DRAF (field kosong dari AI tidak menimpa isian pengguna).
+  const terapkanDraf = (d) => {
+    if (d.judul) setJudul(d.judul);
+    if (d.genre) setGenre(d.genre);
+    if (d.description) setDescription(d.description);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const cek = validasiManga({ judul, image });
@@ -123,6 +131,8 @@ function FormManga({ nilaiAwal, labelTombol, onSimpan, onBatal }) {
           </p>
         )}
       </div>
+
+      <AiDraft onDraft={terapkanDraf} />
 
       <label>
         Judul

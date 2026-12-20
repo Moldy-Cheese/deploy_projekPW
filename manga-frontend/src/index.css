@@ -279,3 +279,14 @@ tbody tr.terpilih {
   .chapter-daftar a { flex-direction: column; gap: 2px; }
   .chapter-sub { text-align: left; }
 }
+
+/* ===== Panel "Isi form dengan AI" (Tugas 13) ===== */
+.ai-draf { box-sizing: border-box; width: 100%; }
+.ai-draf input,
+.ai-draf textarea { width: 100%; box-sizing: border-box; }
+.ai-draf textarea { height: 120px; resize: none; } /* ukuran tetap, tidak bisa ditarik */
+.ai-kepala { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ai-user { font-size: .95rem; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ai-aksi { display: flex; justify-content: space-between; gap: 8px; }
+.ai-aksi button { flex: 0 0 calc(50% - 4px); }
+.ai-draf button:disabled { cursor: not-allowed; }
