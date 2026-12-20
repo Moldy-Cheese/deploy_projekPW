@@ -35,7 +35,11 @@ function optimasiHtml(apiUrl) {
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '')
-  const apiUrl = env.VITE_API_URL ?? 'http://localhost:3000'
+  if (mode === 'production' && !env.VITE_API_URL) {
+    // Gagal saat build: tanpa ini bundle production diam-diam memanggil localhost
+    throw new Error('VITE_API_URL wajib diisi untuk build production (URL backend, tanpa slash di akhir)')
+  }
+  const apiUrl = (env.VITE_API_URL ?? 'http://localhost:3000').replace(/\/+$/, '')
   return {
     plugins: [preact(), optimasiHtml(apiUrl)],
     // wouter mengimpor `react`; arahkan ke preact/compat (juga saat test)

@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
+import { API_BASE as BASE } from "./config";
 const KUNCI = "manga_token";
 const KUNCI_USER = "manga_user";
 

@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
+import { API_BASE as BASE } from "./config";
 
 // Semua request ke MangaDex lewat backend (/mangadex/*), bukan langsung dari browser (CORS)
 async function get(path, params = {}) {

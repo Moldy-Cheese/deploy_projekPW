@@ -6,7 +6,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: password
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ganti_password_lokal} # samakan dengan DATABASE_URL di .env
       POSTGRES_DB: manga_db
     ports:
       - "5432:5432"
