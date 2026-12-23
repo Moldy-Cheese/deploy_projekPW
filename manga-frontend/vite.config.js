@@ -39,7 +39,7 @@ export default defineConfig(({ mode }) => {
     // Gagal saat build: tanpa ini bundle production diam-diam memanggil localhost
     throw new Error('VITE_API_URL wajib diisi untuk build production (URL backend, tanpa slash di akhir)')
   }
-  const apiUrl = (env.VITE_API_URL ?? 'http://localhost:3000').replace(/\/+$/, '')
+  const apiUrl = (env.VITE_API_URL ?? 'http://localhost:3001').replace(/\/+$/, '')
   return {
     plugins: [preact(), optimasiHtml(apiUrl)],
     // wouter mengimpor `react`; arahkan ke preact/compat (juga saat test)

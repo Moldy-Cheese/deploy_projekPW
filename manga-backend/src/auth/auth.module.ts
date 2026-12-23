@@ -1,5 +1,6 @@
 import { Global, Module } from '@nestjs/common';
 import { JwtModule } from '@nestjs/jwt';
+import { getJwtSecret } from './auth.constants';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './jwt-auth.guard';
@@ -10,9 +11,7 @@ import { JwtAuthGuard } from './jwt-auth.guard';
   imports: [
     JwtModule.registerAsync({
       useFactory: () => {
-        const secret = process.env.JWT_SECRET;
-        if (!secret) throw new Error('JWT_SECRET belum diisi di .env');
-        return { secret, signOptions: { expiresIn: '2h' } };
+        return { secret: getJwtSecret(), signOptions: { expiresIn: '2h' } };
       },
     }),
   ],

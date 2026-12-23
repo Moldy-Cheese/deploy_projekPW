@@ -39,7 +39,7 @@ npx prisma migrate dev --name init
 npx prisma db seed
 
 # 5. Jalankan server
-npm run start:dev                    # http://localhost:3000
+npm run start:dev                    # http://localhost:3001
 ```
 Lihat isi tabel: `npx prisma studio`.
 
@@ -68,7 +68,7 @@ npx prisma migrate dev --name add_mangadex_id
 ```
 
 ## Frontend
-Frontend (React + Vite) ada di repo terpisah `manga-frontend` dan memanggil API ini di `http://localhost:3000` (CORS sudah mengizinkan `http://localhost:5173`).
+Frontend (React + Vite) ada di repo terpisah `manga-frontend` dan memanggil API ini di `http://localhost:3001` (CORS sudah mengizinkan `http://localhost:5173`).
 
 ## Screenshot (taruh di `docs/screenshots/`)
 1. PostgreSQL berjalan + database `manga_db` terbuat (pgAdmin / psql / Docker)

@@ -12,7 +12,7 @@ npm install
 cp .env.example .env      # isi VITE_API_URL sesuai alamat backend
 npm run dev               # http://localhost:5173
 ```
-**Backend harus sudah berjalan** (default `http://localhost:3000`), lihat README repo `manga-backend`.
+**Backend harus sudah berjalan** (default `http://localhost:3001`), lihat README repo `manga-backend`.
 
 ## Struktur singkat
 ```

@@ -25,13 +25,17 @@ export class AiService {
       throw new ServiceUnavailableException('Layanan AI belum dikonfigurasi di server');
     }
 
+    const model = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+
     let res: Response;
     try {
       res = await fetch(GROQ_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
         body: JSON.stringify({
-          model: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+          model,
+          // gpt-oss menghabiskan token untuk reasoning; "low" agar JSON tidak terpotong
+          ...(model.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' } : {}),
           temperature: 0.2,
           max_tokens: 1500,
           response_format: { type: 'json_object' },
